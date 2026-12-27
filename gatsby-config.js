@@ -1,6 +1,6 @@
 module.exports = {
   siteMetadata: {
-    siteUrl: "https://notes.houyewei.com",
+    siteUrl: "https://www.houyewei.com",
     title: "My Notes Site",
   },
   plugins: [

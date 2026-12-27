@@ -1,6 +1,8 @@
 domains:
 - domain: do.houyewei.com
   type: PRIMARY
+- domain: www.houyewei.com
+  type: ALIAS
 name: sample-html
 region: sgp
 static_sites:
