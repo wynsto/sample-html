@@ -9,7 +9,7 @@ exports.onRenderBody = ({ setHeadComponents }) => {
       key: "adsense-script",
       async: true,
       src: ADSENSE_SCRIPT,
-      crossorigin: "anonymous",
+      crossOrigin: "anonymous",
     }),
   ]);
 };

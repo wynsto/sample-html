@@ -1,30 +1,24 @@
 import * as React from 'react'
-import { graphql } from 'gatsby' // highlight-line
+import { graphql } from 'gatsby'
 import Layout from '../components/layout'
-import { MDXRenderer } from 'gatsby-plugin-mdx' // highlight-line
-
-
-// styles
-const pageStyles = {
-  color: "#232129",
-  padding: "0 1.5rem",
-  fontFamily: "-apple-system, Roboto, sans-serif, serif",
-}
-
+import { MDXRenderer } from 'gatsby-plugin-mdx'
 
 const BlogPost = ({data}) => {
-  return (<Layout pageTitle={data.mdx.frontmatter.title} path={data.mdx.id}>
-      <div style={pageStyles}>
-        <h1>{data.mdx.frontmatter.title}</h1>
-        <p>{data.mdx.frontmatter.date}</p>
+  return (
+    <Layout pageTitle={data.mdx.frontmatter.title} path={data.mdx.id}>
+      <header className="post-header">
+        <h1 className="post-title">{data.mdx.frontmatter.title}</h1>
+        <p className="post-date">{data.mdx.frontmatter.date}</p>
+      </header>
+      <div className="post-body prose">
         <MDXRenderer>
           {data.mdx.body}
         </MDXRenderer>
       </div>
-    </Layout>)
+    </Layout>
+  )
 }
 
-// highlight-start
 export const query = graphql`
   query ($id: String) {
     mdx(id: {eq: $id}) {
@@ -37,6 +31,5 @@ export const query = graphql`
     }
   }
 `
-// highlight-end
 
 export default BlogPost

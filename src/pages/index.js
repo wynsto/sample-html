@@ -1,40 +1,30 @@
 import * as React from "react"
 import { graphql, Link } from 'gatsby'
 import Layout from '../components/layout'
-import AdSense from 'react-adsense';
-
-// styles
-const pageStyles = {
-  color: "#232129",
-  padding: "0 1.5rem",
-  fontFamily: "-apple-system, Roboto, sans-serif, serif",
-}
-
-const linkStyle = {
-  color: "#8954A8",
-  fontWeight: "bold",
-  fontSize: 16,
-  verticalAlign: "5%",
-}
 
 // markup
 const IndexPage = ({data}) => {
   return (
     <Layout pageTitle={data.site.siteMetadata.title}>
-      <div style={pageStyles}>
+      <div className="page-intro">
+        <span className="page-intro__eyebrow">Notes</span>
+        <h1 className="page-intro__title">{data.site.siteMetadata.title}</h1>
+        <p className="page-intro__subtitle">
+          Notes on engineering, algorithms, and things worth remembering.
+        </p>
+      </div>
+      <div className="note-list">
         {
           data.allMdx.nodes.map((node) => (
-            <article key={node.id}>
-              <h2>
-                <Link to={`/${node.slug}`}  style={linkStyle}>
-                  {node.frontmatter.title}
-                </Link>
-              </h2>
-              <p>Posted: {node.frontmatter.date}</p>
-              <p>
-                {node.excerpt}
-              </p>
-            </article>
+            <Link className="note-card" key={node.id} to={`/${node.slug}`}>
+              <div className="note-card__meta">
+                <span className="note-card__dot" aria-hidden="true" />
+                <span>{node.frontmatter.date}</span>
+              </div>
+              <h2 className="note-card__title">{node.frontmatter.title}</h2>
+              <p className="note-card__excerpt">{node.excerpt}</p>
+              <span className="note-card__more">Read note &rarr;</span>
+            </Link>
           ))
         }
       </div>
