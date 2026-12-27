@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { Link, useStaticQuery, graphql } from 'gatsby'
 
 import Aside from './aside'
+import logo from '../images/logo.svg'
 
 const Layout = ({ pageTitle, children, path }) => {
   const data = useStaticQuery(graphql`
@@ -37,7 +38,7 @@ const Layout = ({ pageTitle, children, path }) => {
       <header className="site-header">
         <div className="site-header__inner">
           <Link className="site-header__brand" to="/">
-            <span className="site-header__mark" aria-hidden="true">W</span>
+            <img className="site-header__mark" src={logo} alt="" width="30" height="30" />
             <span>{data.site.siteMetadata.title}</span>
           </Link>
           <nav className="site-nav" aria-label="Main navigation">

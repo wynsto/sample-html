@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Link } from 'gatsby'
+import logo from '../images/logo.svg'
 
 const externalLinks = [
   { label: '汇率查询网', url: 'https://fxrate.cn' },
@@ -10,7 +11,7 @@ const externalLinks = [
 const Aside = () => (
   <aside className="site-sidebar">
     <div className="profile-card">
-      <div className="profile-card__avatar" aria-hidden="true">W</div>
+      <img className="profile-card__avatar" src={logo} alt="Wynston" width="44" height="44" />
       <div className="profile-card__name">Wynston</div>
       <p className="profile-card__bio">
         Notes on engineering, algorithms, and things worth remembering.
